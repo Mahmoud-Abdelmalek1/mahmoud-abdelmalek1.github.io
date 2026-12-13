@@ -1,0 +1,6 @@
+# robots.txt — يسمح لمحركات البحث بفهرسة الموقع كاملا.
+# الموقع على جذر النطاق (mahmoud-abdelmalek1.github.io)، فمحركات البحث تلاقي robots.txt و sitemap.xml مباشرة.
+User-agent: *
+Allow: /
+
+Sitemap: https://mahmoud-abdelmalek1.github.io/sitemap.xml
