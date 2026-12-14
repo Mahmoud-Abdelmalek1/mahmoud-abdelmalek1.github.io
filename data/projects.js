@@ -89,16 +89,9 @@ DATA.projects = {
       { src: "assets/projects/najma/najma-24.webp", alt: { en: "Al Najma Group design 24", ar: "تصميم النجمة جروب 24" } },
       { src: "assets/gallery/social/social-024.webp", alt: { en: "Al Najma Group design 25", ar: "تصميم النجمة جروب 25" } },
       { src: "assets/projects/najma/najma-15.webp", alt: { en: "Al Najma Group design 26", ar: "تصميم النجمة جروب 26" } },
-      { src: "assets/gallery/social/social-026.webp", alt: { en: "Al Najma Group design 27", ar: "تصميم النجمة جروب 27" } },
-      { src: "assets/gallery/social/social-027.webp", alt: { en: "Al Najma Group design 28", ar: "تصميم النجمة جروب 28" } },
-      { src: "assets/gallery/social/social-028.webp", alt: { en: "Al Najma Group design 29", ar: "تصميم النجمة جروب 29" } },
-      { src: "assets/gallery/social/social-029.webp", alt: { en: "Al Najma Group design 30", ar: "تصميم النجمة جروب 30" } },
-      { src: "assets/gallery/social/social-030.webp", alt: { en: "Al Najma Group design 31", ar: "تصميم النجمة جروب 31" } },
-      { src: "assets/gallery/social/social-032.webp", alt: { en: "Al Najma Group design 33", ar: "تصميم النجمة جروب 33" } },
       { src: "assets/gallery/social/social-040.webp", alt: { en: "Al Najma Group design 41", ar: "تصميم النجمة جروب 41" } },
       { src: "assets/gallery/social/social-041.webp", alt: { en: "Al Najma Group design 42", ar: "تصميم النجمة جروب 42" } },
       { src: "assets/projects/najma/najma-13.webp", alt: { en: "Al Najma Group design 43", ar: "تصميم النجمة جروب 43" } },
-      { src: "assets/gallery/social/social-083.webp", alt: { en: "Al Najma Group design 44", ar: "تصميم النجمة جروب 44" } },
       { src: "assets/projects/najma/najma-03.webp", alt: { en: "Al Najma Group design 45", ar: "تصميم النجمة جروب 45" } },
       { src: "assets/projects/najma/najma-04.webp", alt: { en: "Al Najma Group design 46", ar: "تصميم النجمة جروب 46" } },
       { src: "assets/projects/najma/najma-05.webp", alt: { en: "Al Najma Group design 47", ar: "تصميم النجمة جروب 47" } },
@@ -257,8 +250,7 @@ DATA.projects = {
       { src: "assets/gallery/social/social-056.webp", alt: { en: "Bino Joy design 4", ar: "تصميم بينو جوي 4" } },
       { src: "assets/gallery/social/social-065.webp", alt: { en: "Bino Joy design 5", ar: "تصميم بينو جوي 5" } },
       { src: "assets/gallery/social/social-066.webp", alt: { en: "Bino Joy design 6", ar: "تصميم بينو جوي 6" } },
-      { src: "assets/campaigns/binojoy/binojoy-03.webp", alt: { en: "Bino Joy design 7", ar: "تصميم بينو جوي 7" } },
-      { src: "assets/campaigns/binojoy/binojoy-04.webp", alt: { en: "Bino Joy design 8", ar: "تصميم بينو جوي 8" } }
+      { src: "assets/campaigns/binojoy/binojoy-03.webp", alt: { en: "Bino Joy design 7", ar: "تصميم بينو جوي 7" } }
       ]
     },
     {

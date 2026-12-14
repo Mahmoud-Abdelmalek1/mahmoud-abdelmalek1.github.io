@@ -20,14 +20,7 @@ window.CAMP_ORDER = {
   "assets/projects/najma/najma-21.webp",
   "assets/projects/najma/najma-22.webp",
   "assets/projects/najma/najma-23.webp",
-  "assets/gallery/social/social-024.webp",
-  "assets/gallery/social/social-026.webp",
-  "assets/gallery/social/social-027.webp",
-  "assets/gallery/social/social-028.webp",
-  "assets/gallery/social/social-029.webp",
-  "assets/gallery/social/social-030.webp",
-  "assets/gallery/social/social-032.webp",
-  "assets/gallery/social/social-083.webp"
+  "assets/gallery/social/social-024.webp"
  ],
  "spero": [
   "assets/projects/spero/spero-09.webp",
@@ -90,8 +83,7 @@ window.CAMP_ORDER = {
   "assets/gallery/social/social-056.webp",
   "assets/gallery/social/social-065.webp",
   "assets/gallery/social/social-066.webp",
-  "assets/campaigns/binojoy/binojoy-03.webp",
-  "assets/campaigns/binojoy/binojoy-04.webp"
+  "assets/campaigns/binojoy/binojoy-03.webp"
  ],
  "social-tmg": [
   "assets/socialmedia/sm-new-01.webp",

@@ -54,6 +54,7 @@
     const bi = k => { const v = D.ui[k] || {}; return (v.ar || '') + ' · ' + (v.en || ''); };
     const wrap = h('div', { class: 'cmp', dir: 'ltr', role: 'slider', tabindex: '0', 'aria-label': ui('project.slider'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', style: '--pos:50%' });
     if (cmp.ratio) wrap.style.setProperty('--ratio', cmp.ratio);
+    { const m = /^\s*([\d.]+)\s*\/\s*([\d.]+)\s*$/.exec(cmp.ratio || ''); wrap.style.setProperty('--arn', m ? (m[1] / m[2]).toFixed(4) : '1.7778'); }
     let pos = 50, drag = false;
     const set = v => {
       pos = Math.max(0, Math.min(100, Math.round(v)));
@@ -130,7 +131,7 @@
     const cmpAt = item.compare && Number.isInteger(item.compare.at) ? item.compare.at : null;
     const imgBlock = list => list.length > 0 && h('div', { class: 'pj-images' }, list.map(i => h('figure', { class: 'zoomable', onclick: () => openLightbox(i.src, t(i.alt) || t(item.title), (item.images || []).filter(x => x && x.src), (item.images || []).filter(x => x && x.src).indexOf(i)) }, imgEl(i.src, t(i.alt) || t(item.title), { eager: isCamp }), t(i.caption) && h('figcaption', {}, t(i.caption)))));
     const kids = [
-      h('header', { class: 'pj-head' }, item.hideTitle ? h('h1', { class: 'hp' }, ui('campaigns.item')) : isAd ? h('h1', { class: 'hp' }, t(item.title)) : h('h1', {}, t(item.title)),
+      h('header', { class: 'pj-head' }, isAd ? h('h1', { class: 'hp' }, t(item.title)) : item.hideTitle ? h('h1', { class: 'hp' }, ui('campaigns.item')) : h('h1', {}, t(item.title)),
         meta.length > 0 && h('dl', { class: 'pj-meta' }, meta.map(m => h('div', {}, h('dt', {}, ui(m[0])), h('dd', {}, m[1]))))),
       !isCamp && item.cover && h('figure', { class: 'pj-cover' }, imgEl(item.cover, t(item.title), { eager: true })),
       !isCamp && h('div', { class: 'pj-text' }, text('project.overview', item.overview), text('project.concept', item.concept), text('project.role', item.role)),
@@ -167,6 +168,12 @@
     if (links.length) kids.push(section('project.links', h('div', { class: 'job-links' }, links)));
 
     root.replaceChildren(...kids.filter(Boolean));
+    // v99: صفحات الحملات الإعلانية — نسبة كل صورة (عشان الصغيرة تتكبّر لحجم الشاشة زي الباقي)
+    if (isAd) root.querySelectorAll('.pj-images figure').forEach(f => {
+      const im = f.querySelector('img'); if (!im) return;
+      const set = () => { if (im.naturalWidth && im.naturalHeight) f.style.setProperty('--ar', (im.naturalWidth / im.naturalHeight).toFixed(4)); };
+      if (im.complete) set(); else im.addEventListener('load', set, { once: true });
+    });
     document.title = t(item.title) + ' | ' + D.site.name;
     const d = (t(item.overview) || t(D.site.description)).slice(0, 160);
     [['meta[name="description"]', d], ['meta[property="og:title"]', document.title], ['meta[property="og:description"]', d]].forEach(([s, v]) => { const m = document.querySelector(s); if (m) m.content = v; });
