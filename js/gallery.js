@@ -36,9 +36,22 @@
   function createReel(stageId, prevId, nextId, dir, opts) {
     const R = { stage: $(stageId), x: 0, W: 0, track: null, tween: null, drag: null, hover: false, moved: false, dir };
     const measure = () => { if (R.track && !R.grid) R.W = R.track.scrollWidth / (+R.track.dataset.copies || 1); };
-    const kick = d => { measure(); R.tween = { t0: performance.now(), d: 650, from: R.x, dx: d * Math.max(260, R.stage.clientWidth * .55) }; };
+    const small = matchMedia('(max-width: 899px)');
+    const paged = () => !!(opts && opts.solo) && small.matches && !!R.track && !R.grid && !R.still;   // موبايل: كارت واحد في المنتصف، بدون حركة تلقائية
+    const nearest = () => { const ts = [...R.track.children], pos = R.stage.clientWidth / 2 - (R.x - R.W); let bi = 0, bd = 1e9; ts.forEach((t, i) => { const d = Math.abs(t.offsetLeft + t.offsetWidth / 2 - pos); if (d < bd) { bd = d; bi = i; } }); return bi; };
+    const snapTo = i => { const ts = [...R.track.children]; i = Math.max(0, Math.min(ts.length - 1, i)); const t = ts[i]; const target = R.stage.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2) + R.W; R.tween = { t0: performance.now(), d: 420, from: R.x, dx: target - R.x }; };
+    R.paged = paged;
+    let cnt = null, fr = 0;
+    R.count = () => {
+      if (!paged()) { if (cnt) cnt.hidden = true; return; }
+      if (!cnt) { cnt = h('p', { class: 'g-count', 'aria-hidden': 'true' }); const nv = R.stage.parentElement.querySelector('.g-nav'); nv ? nv.before(cnt) : R.stage.after(cnt); }
+      const n = (R.list || []).length; if (!n) return;
+      const k = nearest() % n + 1, txt = k + ' / ' + n; cnt.hidden = false; if (cnt.textContent !== txt) cnt.textContent = txt;
+    };
+    R.tickCount = () => { if (R.paged() && !R.centered && R.W && R.track.children.length) { R.centered = true; const t = R.track.children[0]; R.x = R.stage.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2) + R.W; } if (!R.paged()) { if (cnt && !cnt.hidden) cnt.hidden = true; return; } if (R.tween || R.drag || cnt === null || ++fr % 20 === 0) R.count(); };
+    const kick = d => { if (paged()) { measure(); return snapTo(nearest() - d); } measure(); R.tween = { t0: performance.now(), d: 650, from: R.x, dx: d * Math.max(260, R.stage.clientWidth * .55) }; };
     R.fill = (list, empties) => {
-      R.list = list; R.empties = empties;
+      R.list = list; R.empties = empties; R.centered = false;
       const mk = (it, i) => {
         if (!it) return h('div', { class: 'g-tile is-empty', style: '--r:4 / 5', 'aria-hidden': 'true' });
         if (opts && opts.tile) return opts.tile(it, i);
@@ -79,9 +92,10 @@
     prev && prev.addEventListener('click', () => kick(1)); next && next.addEventListener('click', () => kick(-1));
     const st = R.stage; let x0 = 0, xs = 0;
     st.addEventListener('mouseenter', () => { R.hover = true; }); st.addEventListener('mouseleave', () => { R.hover = false; R.drag = null; });
-    st.addEventListener('pointerdown', e => { R.drag = true; R.moved = false; x0 = e.clientX; xs = R.x; R.tween = null; });
+    let i0 = 0;
+    st.addEventListener('pointerdown', e => { R.drag = true; R.moved = false; x0 = e.clientX; xs = R.x; R.tween = null; if (paged()) i0 = nearest(); });
     st.addEventListener('pointermove', e => { if (!R.drag) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) R.moved = true; if (R.moved) R.x = xs + dx; });
-    const up = () => { R.drag = null; setTimeout(() => { R.moved = false; }, 0); };
+    const up = () => { if (R.drag && R.moved && paged()) { const dx = R.x - xs; let n = nearest(); if (n === i0 && Math.abs(dx) > 36) n = i0 - Math.sign(dx); snapTo(n); } R.drag = null; setTimeout(() => { R.moved = false; }, 0); };
     st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up); st.addEventListener('dragstart', e => e.preventDefault());
     st.addEventListener('error', e => { const tile = e.target.closest && e.target.closest('.g-tile'); if (tile) tile.classList.add('is-broken'); }, true);   // صورة لا تُحمّل: إطار جاهز بدل أيقونة مكسورة
     R.measure = measure; reels.push(R); return R;
@@ -92,10 +106,11 @@
     const dt = Math.min(50, now - last) / 1000; last = now;
     reels.forEach(R => {
       if (!R.track || !R.W || !isActive(R.stage)) return;
-      if (!reduce.matches && !R.hover && !R.drag && !R.tween) R.x += R.dir * 42 * dt;
+      if (!reduce.matches && !R.hover && !R.drag && !R.tween && !(R.paged && R.paged())) R.x += R.dir * 42 * dt;
       if (R.tween) { const p = Math.min(1, (now - R.tween.t0) / R.tween.d), e = 1 - Math.pow(1 - p, 3); R.x = R.tween.from + R.tween.dx * e; if (p >= 1) R.tween = null; }
       R.x = ((R.x % R.W) + R.W) % R.W;
       R.track.style.transform = `translate3d(${(R.x - R.W).toFixed(1)}px,0,0)`;
+      R.tickCount && R.tickCount();
     });
   }
   // حملات (section: "social") وشغل الشركات (section: "prints") تأتي من data/projects.js بأغلفتها

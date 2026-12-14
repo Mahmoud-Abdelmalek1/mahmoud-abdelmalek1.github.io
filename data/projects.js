@@ -87,7 +87,6 @@ DATA.projects = {
       { src: "assets/projects/najma/najma-22.webp", alt: { en: "Al Najma Group design 22", ar: "تصميم النجمة جروب 22" } },
       { src: "assets/projects/najma/najma-23.webp", alt: { en: "Al Najma Group design 23", ar: "تصميم النجمة جروب 23" } },
       { src: "assets/projects/najma/najma-24.webp", alt: { en: "Al Najma Group design 24", ar: "تصميم النجمة جروب 24" } },
-      { src: "assets/gallery/social/social-024.webp", alt: { en: "Al Najma Group design 25", ar: "تصميم النجمة جروب 25" } },
       { src: "assets/projects/najma/najma-15.webp", alt: { en: "Al Najma Group design 26", ar: "تصميم النجمة جروب 26" } },
       { src: "assets/gallery/social/social-040.webp", alt: { en: "Al Najma Group design 41", ar: "تصميم النجمة جروب 41" } },
       { src: "assets/gallery/social/social-041.webp", alt: { en: "Al Najma Group design 42", ar: "تصميم النجمة جروب 42" } },
@@ -222,14 +221,12 @@ DATA.projects = {
       { src: "assets/projects/lancraft/lancraft-07.webp", alt: { en: "LAN KRAFT design 23", ar: "تصميم لان كرافت 23" } },
       { src: "assets/projects/lancraft/lancraft-17.webp", alt: { en: "LAN KRAFT design 24", ar: "تصميم لان كرافت 24" } },
       { src: "assets/gallery/social/social-057.webp", alt: { en: "LAN KRAFT design 25", ar: "تصميم لان كرافت 25" } },
-      { src: "assets/gallery/social/social-058.webp", alt: { en: "LAN KRAFT design 26", ar: "تصميم لان كرافت 26" } },
       { src: "assets/projects/lancraft/lancraft-13.webp", alt: { en: "LAN KRAFT design 27", ar: "تصميم لان كرافت 27" } },
       { src: "assets/projects/lancraft/lancraft-08.webp", alt: { en: "LAN KRAFT design 28", ar: "تصميم لان كرافت 28" } },
       { src: "assets/projects/lancraft/lancraft-09.webp", alt: { en: "LAN KRAFT design 29", ar: "تصميم لان كرافت 29" } },
       { src: "assets/projects/lancraft/lancraft-02.webp", alt: { en: "LAN KRAFT design 30", ar: "تصميم لان كرافت 30" } },
       { src: "assets/projects/lancraft/lancraft-05.webp", alt: { en: "LAN KRAFT design 31", ar: "تصميم لان كرافت 31" } },
       { src: "assets/projects/lancraft/lancraft-04.webp", alt: { en: "LAN KRAFT design 32", ar: "تصميم لان كرافت 32" } },
-      { src: "assets/socialmedia/lancraft-new-01.webp", alt: { en: "LAN KRAFT design 33", ar: "تصميم لان كرافت 33" } },
       { src: "assets/projects/lancraft/lancraft-10.webp", alt: { en: "LAN KRAFT design 34", ar: "تصميم لان كرافت 34" } },
       { src: "assets/projects/lancraft/lancraft-03.webp", alt: { en: "LAN KRAFT design 35", ar: "تصميم لان كرافت 35" } }
       ]
@@ -292,11 +289,11 @@ DATA.projects = {
       category: "advertising",
       order: 3,
       title: { en: "MM Plast", ar: "إم إم بلاست" },
-      cover: "assets/gallery/social/social-008.webp",
+      cover: "assets/gallery/social/social-084.webp",
       coverRatio: "1 / 1",
       images: [
-      { src: "assets/gallery/social/social-008.webp", alt: { en: "MM Plast design 1", ar: "تصميم إم إم بلاست 1" } },
-      { src: "assets/gallery/social/social-009.webp", alt: { en: "MM Plast design 2", ar: "تصميم إم إم بلاست 2" } }
+      { src: "assets/gallery/social/social-084.webp", alt: { en: "MM Plast design 1", ar: "تصميم إم إم بلاست 1" } },
+      { src: "assets/gallery/social/social-085.webp", alt: { en: "MM Plast design 2", ar: "تصميم إم إم بلاست 2" } }
       ]
     },
     {
@@ -343,7 +340,6 @@ DATA.projects = {
       { src: "assets/gallery/social/social-018.webp", alt: { en: "Other Designs design 7", ar: "تصميم تصاميم أخرى 7" } },
       { src: "assets/gallery/social/social-019.webp", alt: { en: "Other Designs design 8", ar: "تصميم تصاميم أخرى 8" } },
       { src: "assets/gallery/social/social-042.webp", alt: { en: "Other Designs design 9", ar: "تصميم تصاميم أخرى 9" } },
-      { src: "assets/gallery/social/social-043.webp", alt: { en: "Other Designs design 10", ar: "تصميم تصاميم أخرى 10" } },
       { src: "assets/gallery/social/social-044.webp", alt: { en: "Other Designs design 11", ar: "تصميم تصاميم أخرى 11" } },
       { src: "assets/gallery/social/social-046.webp", alt: { en: "Other Designs design 12", ar: "تصميم تصاميم أخرى 12" } },
       { src: "assets/gallery/social/social-047.webp", alt: { en: "Other Designs design 13", ar: "تصميم تصاميم أخرى 13" } },
@@ -359,8 +355,6 @@ DATA.projects = {
       { src: "assets/gallery/social/social-080.webp", alt: { en: "Other Designs design 25", ar: "تصميم تصاميم أخرى 25" } },
       { src: "assets/gallery/social/social-081.webp", alt: { en: "Other Designs design 26", ar: "تصميم تصاميم أخرى 26" } },
       { src: "assets/gallery/social/social-082.webp", alt: { en: "Other Designs design 27", ar: "تصميم تصاميم أخرى 27" } },
-      { src: "assets/gallery/social/social-084.webp", alt: { en: "Other Designs design 28", ar: "تصميم تصاميم أخرى 28" } },
-      { src: "assets/gallery/social/social-085.webp", alt: { en: "Other Designs design 29", ar: "تصميم تصاميم أخرى 29" } },
       { src: "assets/gallery/social/social-089.webp", alt: { en: "Other Designs design 30", ar: "تصميم تصاميم أخرى 30" } },
       { src: "assets/gallery/social/social-090.webp", alt: { en: "Other Designs design 31", ar: "تصميم تصاميم أخرى 31" } },
       { src: "assets/gallery/social/social-091.webp", alt: { en: "Other Designs design 32", ar: "تصميم تصاميم أخرى 32" } },
@@ -370,7 +364,6 @@ DATA.projects = {
       { src: "assets/socialmedia/sm-new-04.webp", alt: { en: "Other Designs design 36", ar: "تصميم تصاميم أخرى 36" } },
       { src: "assets/gallery/social/social-110.webp", alt: { en: "Other Designs design 37", ar: "تصميم تصاميم أخرى 37" } },
       { src: "assets/gallery/social/social-111.webp", alt: { en: "Other Designs design 38", ar: "تصميم تصاميم أخرى 38" } },
-      { src: "assets/gallery/social/social-112.webp", alt: { en: "Other Designs design 39", ar: "تصميم تصاميم أخرى 39" } },
       { src: "assets/gallery/social/social-113.webp", alt: { en: "Other Designs design 40", ar: "تصميم تصاميم أخرى 40" } }
       ]
     }

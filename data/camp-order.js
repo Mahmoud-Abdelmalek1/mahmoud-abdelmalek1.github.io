@@ -19,8 +19,7 @@ window.CAMP_ORDER = {
   "assets/projects/najma/najma-20.webp",
   "assets/projects/najma/najma-21.webp",
   "assets/projects/najma/najma-22.webp",
-  "assets/projects/najma/najma-23.webp",
-  "assets/gallery/social/social-024.webp"
+  "assets/projects/najma/najma-23.webp"
  ],
  "spero": [
   "assets/projects/spero/spero-09.webp",
@@ -71,9 +70,7 @@ window.CAMP_ORDER = {
   "assets/projects/lancraft/lancraft-17.webp",
   "assets/projects/lancraft/lancraft-15.webp",
   "assets/projects/lancraft/lancraft-16.webp",
-  "assets/gallery/social/social-057.webp",
-  "assets/gallery/social/social-058.webp",
-  "assets/socialmedia/lancraft-new-01.webp"
+  "assets/gallery/social/social-057.webp"
  ],
  "bino-joy": [
   "assets/campaigns/binojoy/binojoy-01.webp",
@@ -101,8 +98,8 @@ window.CAMP_ORDER = {
   "assets/gallery/social/social-118.webp"
  ],
  "social-mmplast": [
-  "assets/gallery/social/social-008.webp",
-  "assets/gallery/social/social-009.webp"
+  "assets/gallery/social/social-084.webp",
+  "assets/gallery/social/social-085.webp"
  ],
  "social-seasonal": [
   "assets/gallery/social/social-005.webp",
@@ -130,7 +127,6 @@ window.CAMP_ORDER = {
   "assets/gallery/social/social-018.webp",
   "assets/gallery/social/social-019.webp",
   "assets/gallery/social/social-042.webp",
-  "assets/gallery/social/social-043.webp",
   "assets/gallery/social/social-044.webp",
   "assets/gallery/social/social-046.webp",
   "assets/gallery/social/social-047.webp",
@@ -146,8 +142,6 @@ window.CAMP_ORDER = {
   "assets/gallery/social/social-080.webp",
   "assets/gallery/social/social-081.webp",
   "assets/gallery/social/social-082.webp",
-  "assets/gallery/social/social-084.webp",
-  "assets/gallery/social/social-085.webp",
   "assets/gallery/social/social-089.webp",
   "assets/gallery/social/social-090.webp",
   "assets/gallery/social/social-091.webp",
@@ -157,7 +151,6 @@ window.CAMP_ORDER = {
   "assets/socialmedia/sm-new-04.webp",
   "assets/gallery/social/social-110.webp",
   "assets/gallery/social/social-111.webp",
-  "assets/gallery/social/social-112.webp",
   "assets/gallery/social/social-113.webp"
  ]
 };

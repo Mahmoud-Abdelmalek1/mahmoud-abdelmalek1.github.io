@@ -8,6 +8,7 @@
   const all = [...main.querySelectorAll(':scope > section.band')];
   const ENABLED = true;   // false = تعطيل وضع المشاهد نهائيا (واحذف السكربت الصغير من <head> في index.html)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width: 899px)');   // موبايل/تابلت صغير: صفحة عادية بتمرير طبيعي بدل المشاهد
   let fx, dotsKey = '', list = [], cur = 0, pend = null, lock = false, on = false, built = false, started = false, dots;
 
   const SEL = 'h2, .section-lead, .hero-copy > *, .hero-photo, .stats li, .g-head > *:not(h2), .g-stage, .pr-chips, .g-nav, .g-hint, .lg-row, .about-visual > *, .about-text > *:not(h2), .services > li, .pillars > li, .skill-group, .timeline > li, .studio-channels, .contact-grid > div > *:not(h2), .form, [id$="Body"] > *:not(.timeline):not(.skills)';
@@ -121,7 +122,7 @@
   }
   function apply() {
     const lite = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.connection && navigator.connection.saveData);
-    const want = ENABLED && !reduce.matches && !lite;   // نفس شرط السكربت في <head> داخل index.html: كل الشاشات، موبايل وديسكتوب
+    const want = ENABLED && !reduce.matches && !small.matches && !lite;   // نفس شرط السكربت في <head> داخل index.html: كل الشاشات، موبايل وديسكتوب
     root.classList.toggle('stage-on', want);   // يصحح الكلاس الذي وضعه سكربت الـ head لو اختلف الشرط
     if (want === on) return; on = want;
     if (!on) return;
@@ -165,6 +166,7 @@
   addEventListener('load', queueFit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
   if (reduce.addEventListener) reduce.addEventListener('change', apply);
+  if (small.addEventListener) small.addEventListener('change', () => { apply(); queueFit(); });
   apply();
   // بدون وضع المشاهد (حركة مخففة / أجهزة ضعيفة): تمييز الرابط الحالي حسب القسم الظاهر في الشاشة
   if (typeof IntersectionObserver === 'function') {
