@@ -1171,3 +1171,39 @@ body.is-adcamp .pj-sec, body.is-adcamp .footer { scroll-snap-align: start; }
   #socialmedia .g-hint { display: none; }
   #socialmedia .g-sub { margin-block-end: 0; }
 }
+
+/* v106: كشيدة — كل سطر في سطر واحد ومتوزع */
+.k-on .kl { display: block; white-space: nowrap; text-align: justify; text-align-last: justify; text-justify: inter-word; }
+.k-on .kl-last { text-align: start; text-align-last: start; }
+.k-on { text-align: start; }
+
+/* ===== v107: موبايل — حركة السوشيال، شريط تصاميم لكل حملة، بدون ظل الأرضية، أنيميشن أسرع ===== */
+.c-strips { display: none; }
+@media (max-width: 899px) {
+  /* السوشيال: نفس حركة اللابتوب بكروت أصغر عشان تبان كلها */
+  #socialmedia .g-tile { width: auto; height: var(--th); --th: min(210px, 30svh); aspect-ratio: var(--r, 4 / 5); max-height: none; margin-inline-end: 12px; }
+  #socialmedia .g-tile:hover { transform: none; }
+  /* الهيرو: بدون ظل تحت الصورة */
+  .hero-floor { display: none !important; }
+  .hero-photo img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); margin-block-end: 0; }
+  /* الحملات: صفوف فيها شريط تصاميم */
+  #campaigns #cStage { display: none; }
+  .c-strips { display: grid; gap: 22px; margin-block-start: 18px; margin-inline: calc(var(--pad) * -1); }
+  .c-row { min-width: 0; }
+  .c-head { display: flex; align-items: baseline; gap: 8px; padding-inline: var(--pad); margin-block-end: 10px; color: inherit; text-decoration: none; flex-wrap: wrap; }
+  .c-head b { font-size: 17px; font-weight: 700; }
+  .c-head small { color: var(--muted); font-size: 13px; }
+  .c-head i { margin-inline-start: auto; font-style: normal; font-size: 12.5px; color: var(--orange); border: 1px solid rgba(255,150,40,.45); border-radius: 99px; padding: 2px 10px; }
+  .c-strip { display: flex; gap: 10px; overflow-x: auto; padding-inline: var(--pad); scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .c-strip::-webkit-scrollbar { display: none; }
+  .c-thumb { flex: none; height: 190px; border-radius: 14px; overflow: hidden; scroll-snap-align: start; background: #1b140f; display: block; }
+  .c-thumb img { height: 100%; width: auto; display: block; pointer-events: none; }
+  .c-more { width: 120px; display: grid; place-content: center; text-align: center; gap: 4px; border: 1px dashed rgba(255,150,40,.5); color: var(--orange); text-decoration: none; }
+  .c-more b { font-size: 26px; } .c-more span { font-size: 13px; }
+
+  /* أنيميشن أسرع وأخف: بدون 3D ولا تأخير متتابع */
+  .hero-copy > *, .hero-photo { animation-duration: .35s; animation-delay: 0s !important; }
+  .cx-r { transform: translate3d(0, 18px, 0); transition: opacity .35s ease-out, transform .4s ease-out; transition-delay: 0s !important; }
+  .cx-r.cx-in { transform: none; }
+  .pr-sec .st-tile, .pr-sec .sc-tile, .pr-sec .duo-tile, .pr-sec .fn-tile, .pr-sec .pg-tile, .id-grid .id-card { transition-duration: .35s !important; transition-delay: 0s !important; }
+}

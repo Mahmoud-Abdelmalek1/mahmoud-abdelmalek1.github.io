@@ -47,7 +47,7 @@
   }
 
   // ظهور متتابع
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cx-in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('cx-in'); io.unobserve(e.target); } }), matchMedia('(max-width: 899px)').matches ? { threshold: 0, rootMargin: '0px 0px 12% 0px' } : { threshold: .15, rootMargin: '0px 0px -6% 0px' });
   const SEL = '.services > li, .pillars > li, .skills > *, .facts > *, .contact-links > li, .about-text > *, .section-lead, #worksBody > *, #labBody > *, #motionBody > *, #experienceBody > *';
   function tag() {
     document.querySelectorAll(SEL).forEach(el => {

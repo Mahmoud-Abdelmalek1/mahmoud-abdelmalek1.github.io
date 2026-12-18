@@ -37,7 +37,9 @@
     const R = { stage: $(stageId), x: 0, W: 0, track: null, tween: null, drag: null, hover: false, moved: false, dir };
     const measure = () => { if (R.track && !R.grid) R.W = R.track.scrollWidth / (+R.track.dataset.copies || 1); };
     const small = matchMedia('(max-width: 899px)');
-    const paged = () => !!(opts && opts.solo) && small.matches && !!R.track && !R.grid && !R.still;   // موبايل: كارت واحد في المنتصف، بدون حركة تلقائية
+    const reduceMo = matchMedia('(prefers-reduced-motion: reduce)');
+    // السحب كارت-كارت بس لمن الحركة التلقائية مقفولة (تقليل الحركة)، غير كده الشريط بيتحرك زي اللابتوب
+    const paged = () => !!(opts && opts.solo) && small.matches && reduceMo.matches && !!R.track && !R.grid && !R.still;   // موبايل: كارت واحد في المنتصف، بدون حركة تلقائية
     const nearest = () => { const ts = [...R.track.children], pos = R.stage.clientWidth / 2 - (R.x - R.W); let bi = 0, bd = 1e9; ts.forEach((t, i) => { const d = Math.abs(t.offsetLeft + t.offsetWidth / 2 - pos); if (d < bd) { bd = d; bi = i; } }); return bi; };
     const snapTo = i => { const ts = [...R.track.children]; i = Math.max(0, Math.min(ts.length - 1, i)); const t = ts[i]; const target = R.stage.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2) + R.W; R.tween = { t0: performance.now(), d: 420, from: R.x, dx: target - R.x }; };
     R.paged = paged;
@@ -122,12 +124,32 @@
   }
 
   // الحملات الظاهرة في الشبكة بس: من غير خانات فاضية
+  /* موبايل: كل حملة = صف (الاسم + شريط تصاميم أفقي بالسحب) عشان الشغل يبان أكتر من غلاف واحد */
+  function renderCampStrips(items) {
+    const host = $('cStage'); if (!host) return;
+    let box = $('cStrips');
+    if (!box) { box = h('div', { id: 'cStrips', class: 'c-strips' }); host.after(box); }
+    box.textContent = '';
+    const order = window.CAMP_ORDER || {};
+    items.forEach(it => {
+      if (!it || !it.href) return;
+      const m = /[?&]p=([^&]+)/.exec(it.href); const slug = m && decodeURIComponent(m[1]);
+      const imgs = ((slug && order[slug]) || [it.src]).filter(Boolean);
+      const show = imgs.slice(0, 8);
+      const strip = h('div', { class: 'c-strip' });
+      show.forEach((src, i) => strip.append(h('a', { class: 'c-thumb', href: it.href, tabindex: i ? '-1' : '0', 'aria-label': t(it.title) }, h('img', { src: safeSrc(src), alt: '', draggable: 'false', decoding: 'async', loading: i < 2 ? 'eager' : 'lazy' }))));
+      if (imgs.length > show.length) strip.append(h('a', { class: 'c-thumb c-more', href: it.href }, h('b', {}, '+' + (imgs.length - show.length)), h('span', {}, ui('campaigns.more') || (root.lang === 'en' ? 'View all' : 'شوف الكل'))));
+      box.append(h('article', { class: 'c-row' },
+        h('a', { class: 'c-head', href: it.href }, h('b', {}, t(it.title)), t(it.client) ? h('small', {}, t(it.client)) : null, h('i', { 'aria-hidden': 'true' }, imgs.length + ' ' + (root.lang === 'en' ? 'designs' : 'تصميم'))),
+        strip));
+    });
+  }
   function campaignTiles(list, total) {
     return list.slice(0, total);
   }
 
   /* ---------- ظهور متدرج عند الوصول للقسم (وفي وضع المشاهد: عند تفعيل المشهد) ---------- */
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), matchMedia('(max-width: 899px)').matches ? { threshold: 0, rootMargin: '0px 0px 12% 0px' } : { threshold: .12 }) : null;
   function arm(el) {
     const band = el.closest('.band');
     if (band && band.classList.contains('active')) { el.classList.add('in'); return; }   // المشهد ظاهر بالفعل (إعادة رسم عند تبديل اللغة)
@@ -612,6 +634,7 @@
       // عدد الصفوف حسب عدد الحملات الفعلي (على الموبايل عمودين) عشان الكروت ما تتصغرش على صفوف فاضية
       const cs = $('campaigns'); if (cs) { const cols = parseInt(getComputedStyle(cs).getPropertyValue('--cols')) || 4; cs.style.setProperty('--rows', Math.max(1, Math.ceil(ct.length / cols))); }
       restoreReturn();
+      renderCampStrips(ct);
     }
     // v79: شريط السوشيال = التصاميم المستقلة، كل تصميم يتفتح لوحده (مش مجموعات عملاء فيها تصاميم عشوائية)
     if (sm) sm.fill(standaloneSocial(), 6);
